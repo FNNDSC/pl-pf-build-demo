@@ -32,8 +32,8 @@ Key components:
     - main: the plugin.
 
 Typical usage:
-    plname --word ChRIS incoming/ outgoing/
-    python -m plname --help
+    pf_build_demo --word ChRIS incoming/ outgoing/
+    python -m pf_build_demo --help
 
     summary = run_execute(parser.parse_args(["--word", "ChRIS"]), Path("in"), Path("out"))
     print(summary.count)
@@ -55,14 +55,14 @@ from pathlib import Path
 from chris_plugin import PathMapper, chris_plugin
 from pflog import timed
 
-from plname import __version__
-from plname.counting import frequencies_rank, occurrences_count, words_count
-from plname.models import FileCount, RunSummary, WordFrequency
-from plname.resources import banner_read
+from pf_build_demo import __version__
+from pf_build_demo.counting import frequencies_rank, occurrences_count, words_count
+from pf_build_demo.models import FileCount, RunSummary, WordFrequency
+from pf_build_demo.resources import banner_read
 
-TITLE: str = "Count a word in text files"
+TITLE: str = "pf_build demonstration"
 DESCRIPTION: str = (
-    "A ChRIS plugin that counts occurrences of a word in every text file of its input"
+    "A project made by pf_build to show what a build leaves and that its automation passes"
 )
 CATEGORY: str = "Utility"
 MIN_MEMORY: str = "100Mi"
@@ -87,7 +87,7 @@ EXIT_USAGE: int = 2
 # ---------------------------------------------------------------------------
 
 parser: ArgumentParser = ArgumentParser(
-    prog="plname",
+    prog="pf_build_demo",
     description=DESCRIPTION,
     formatter_class=ArgumentDefaultsHelpFormatter,
 )

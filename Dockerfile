@@ -4,10 +4,10 @@
 # See docs/how-to.adoc, "Add a program that is not Python".
 FROM docker.io/python:3.14-slim
 
-LABEL org.opencontainers.image.authors="FNNDSC <dev@babyMRI.org>" \
-      org.opencontainers.image.title="Count a word in text files" \
-      org.opencontainers.image.description="A ChRIS plugin that counts occurrences of a word in every text file of its input" \
-      org.opencontainers.image.source="https://github.com/FNNDSC/pl-plname"
+LABEL org.opencontainers.image.authors="FNNDSC <dev@babymri.org>" \
+      org.opencontainers.image.title="pf_build demonstration" \
+      org.opencontainers.image.description="A project made by pf_build to show what a build leaves and that its automation passes" \
+      org.opencontainers.image.source="https://github.com/FNNDSC/pl-pf-build-demo"
 
 ENV LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONUNBUFFERED=1
 
@@ -23,7 +23,7 @@ ENV LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONUNBUFFERED=1
 #
 # Dependencies are installed at the versions uv.lock records, so the image holds
 # what was tested. uv is needed only to read the lock and is removed again.
-ARG SRCDIR=/usr/local/src/pl-plname
+ARG SRCDIR=/usr/local/src/pl-pf-build-demo
 COPY . ${SRCDIR}
 RUN pip install --no-cache-dir uv \
     && cd ${SRCDIR} \
@@ -38,4 +38,4 @@ WORKDIR /
 # and the input and output directories are owned to match. A user fixed here
 # could be refused when writing its output. CI runs the image as a non-root user.
 # nosemgrep: dockerfile.security.missing-user.missing-user
-CMD ["plname", "--help"]
+CMD ["pf_build_demo", "--help"]

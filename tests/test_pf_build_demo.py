@@ -19,12 +19,12 @@ from pathlib import Path
 import pytest
 from chris_plugin.parameters import serialize
 
-from plname import RunSummary, __version__, run_execute
-from plname.counting import frequencies_rank, occurrences_count, words_count
-from plname.plname import EXIT_FAILED, EXIT_OK, EXIT_USAGE, main, parser
-from plname.resources import banner_read
+from pf_build_demo import RunSummary, __version__, run_execute
+from pf_build_demo.counting import frequencies_rank, occurrences_count, words_count
+from pf_build_demo.pf_build_demo import EXIT_FAILED, EXIT_OK, EXIT_USAGE, main, parser
+from pf_build_demo.resources import banner_read
 
-IMAGE: str = f"docker.io/fnndsc/pl-plname:{__version__}"
+IMAGE: str = f"docker.io/fnndsc/pl-pf-build-demo:{__version__}"
 
 
 @pytest.fixture(name="tree")
@@ -153,8 +153,8 @@ def test_chris_plugin_info_describesThePlugin() -> None:
     assert result.returncode == 0, result.stderr
     description = json.loads(result.stdout)
     assert description["type"] == "ds"
-    assert description["selfexec"] == "plname"
+    assert description["selfexec"] == "pf_build_demo"
     assert description["version"] == __version__
-    assert description["documentation"] == "https://github.com/FNNDSC/pl-plname"
-    assert description["authors"] == "FNNDSC <dev@babyMRI.org>"
+    assert description["documentation"] == "https://github.com/FNNDSC/pl-pf-build-demo"
+    assert description["authors"] == "FNNDSC <dev@babymri.org>"
     assert description["license"] == "MIT"
